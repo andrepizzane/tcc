@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelaFree</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>FreelaFree</h1>
+    <p>Conectando freelancers e contratantes de forma simples e justa.</p>
+</header>
+
+<nav>
+    <div class="nav-left"></div>
+
+    <div class="nav-links">
+        <a href="#">Inicio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#contato">Contato</a>
+        <a href="termos.html">Termos de uso</a>
+        <a href="#como-funciona">Como Funciona</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="search-bar">
+            <select class="search-category">
+                <option value="freelancers">Freelancers</option>
+                <option value="projetos">Projetos</option>
+            </select>
+            <input type="text" placeholder="Buscar...">
+            <button class="search-btn"></button>
+        </div>
+
+        <div id="userArea">
+            <a href="login.html" onclick="abrirLogin()" class="btn-login">Login</a>
+            <a href="cadastro.html" onclick="abrirCadastro()" class="btn-cadastro">Cadastrar</a>
+        </div>
+    </div>
+</nav>
+
+<section id="sobre">
+    <h2>Sobre</h2>
+    <div class="card">
+        Plataforma digital que conecta freelancers e contratantes de forma simples, acessível e com taxas reduzidas.
+    </div>
+</section>
+
+<section id="servicos">
+    <h2>Serviços</h2>
+    <div class="card">Design</div>
+    <div class="card">Programação</div>
+    <div class="card">Redação</div>
+</section>
+
+<section>
+    <div class="botoes-acao">
+        <a href="publicar.html" class="btn-primary">Publicar Projeto</a>
+        <a href="#" class="btn-outline">Quero Trabalhar</a>
+    </div>
+</section>
+
+<section id="beneficios">
+    <h2>Benefícios</h2>
+    <div class="card">
+        <p>✔ Plataforma gratuita para freelancers.</p>
+        <p>✔ Taxas reduzidas para contratantes.</p>
+        <p>✔ Contato direto entre freelancer e cliente.</p>
+        <p>✔ Mais oportunidades de renda extra.</p>
+        <p>✔ Processo simples e rápido de contratação.</p>
+        <p>✔ Acessibilidade para novos profissionais.</p>
+        <p>✔ Alternativa mais justa às plataformas tradicionais.</p>
+        <p>✔ Facilidade para encontrar serviços rápidos e pontuais.</p>
+        <p class="destaque-termos">
+            <a href="termos.html">✔ Acesse os Termos de uso e faça seu Cadastro</a>
+        </p>
+    </div>
+</section>
+
+<section id="contato">
+    <h2>Contato</h2>
+    <p>Email: Freelafree3@gmail.com</p>
+    <a href="https://www.instagram.com/_freelafree" target="_blank" class="btn-instagram">
+        📸 Instagram
+    </a>
+</section>
+
+<section id="como-funciona">
+    <h2>Como Funciona?</h2>
+    <p class="subtitulo">Conecte-se, negocie e trabalhe sem burocracia.</p>
+
+    <div class="passos">
+        <div class="passo">
+            <h3>Divulgue ou encontre serviços</h3>
+            <p>Freelancers anunciam gratuitamente e contratantes encontram profissionais de forma rápida.</p>
+        </div>
+        <div class="passo">
+            <h3>Negocie e feche</h3>
+            <p>Defina valores, prazos e condições de forma livre entre as partes.</p>
+        </div>
+        <div class="passo">
+            <h3>Realize o serviço</h3>
+            <p>O freelancer executa o trabalho enquanto o contratante acompanha tudo.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 FreelaFree
+</footer>
+
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <h3>Login</h3>
+        <input type="text" id="loginUser" placeholder="Usuário">
+        <input type="password" id="loginPass" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+        <br><br>
+        <button onclick="fechar()">Fechar</button>
+    </div>
+</div>
+
+<div class="modal" id="cadastroModal">
+    <div class="modal-box">
+        <h3>Cadastrar</h3>
+        <input type="text" id="newUser" placeholder="Usuário">
+        <input type="password" id="newPass" placeholder="Senha">
+        <button onclick="cadastrar()">Cadastrar</button>
+        <br><br>
+        <button onclick="fechar()">Fechar</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FreelaFree</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<header>
+    <h1>FreelaFree</h1>
+    <p>Conectando freelancers e contratantes de forma simples e justa.</p>
+</header>
+
+<nav>
+    <div class="nav-left"></div>
+    <div class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#beneficios">Benefícios</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="termos.html">Termos de uso</a>
+        <a href="index.html#como-funciona">Como Funciona</a>
+    </div>
+    <div class="nav-right">
+        <div id="userArea">
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="cadastro.html" class="btn-cadastro">Cadastrar</a>
+        </div>
+    </div>
+</nav>
+
+<div class="login-wrap">
+
+    <!-- FORMULÁRIO -->
+    <div id="formBox">
+
+        <h2>Entrar na sua conta</h2>
+
+        <div class="login-card">
+
+            <!-- ALERTA DE ERRO -->
+            <div class="alerta-erro" id="alerta-erro">
+                CPF/CNPJ ou senha incorretos. Verifique seus dados e tente novamente.
+            </div>
+
+            <div class="campo">
+                <label>CPF ou CNPJ <span style="color:#2563eb;font-weight:700;">*</span></label>
+                <input type="text" id="documento" placeholder="000.000.000-00 ou 00.000.000/0001-00" maxlength="18">
+                <span class="msg" id="msg-documento"></span>
+            </div>
+
+            <div class="campo">
+                <label>
+                    Senha <span style="color:#2563eb;font-weight:700;">*</span>
+                    <a href="recuperar.html">Esqueci minha senha</a>
+                </label>
+                <div class="senha-wrap">
+                    <input type="password" id="senha" placeholder="Sua senha">
+                    <button class="btn-olho" type="button" onclick="verSenha()">👁</button>
+                </div>
+                <span class="msg" id="msg-senha"></span>
+            </div>
+
+            <hr class="sep">
+
+            <div class="campo-check">
+                <input type="checkbox" id="lembrar">
+                <span>Lembrar minha conta</span>
+            </div>
+
+            <button class="btn-entrar" onclick="fazerLogin()">Entrar</button>
+
+            <div class="link-cadastro">
+                Não tem conta? <a href="cadastro.html">Cadastre-se gratuitamente</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TELA DE SUCESSO -->
+    <div class="sucesso-box" id="sucessoBox">
+        <div class="sucesso-card">
+            <div class="sucesso-icone">👋</div>
+            <h3>Login realizado!</h3>
+            <p id="sucesso-msg">Bem-vindo(a) de volta à FreelaFree.</p>
+            <a href="index.html" class="btn-primary">Ir para a página inicial</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FreelaFree
+</footer>
+
+<script>
+    // MÁSCARA AUTOMÁTICA CPF / CNPJ
+    document.getElementById('documento').addEventListener('input', function () {
+        let v = this.value.replace(/\D/g, '');
+
+        // Limpa erros ao digitar
+        document.getElementById('alerta-erro').classList.remove('visivel');
+        document.getElementById('msg-documento').className = 'msg';
+        document.getElementById('msg-documento').textContent = '';
+        this.classList.remove('erro');
+
+        if (v.length <= 11) {
+            // Máscara CPF: 000.000.000-00
+            v = v.slice(0, 11);
+            if (v.length > 9)      v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/, '$1.$2.$3-$4');
+            else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{0,3})/, '$1.$2.$3');
+            else if (v.length > 3) v = v.replace(/(\d{3})(\d{0,3})/, '$1.$2');
+            this.maxLength = 14;
+        } else {
+            // Máscara CNPJ: 00.000.000/0001-00
+            v = v.slice(0, 14);
+            if (v.length > 12)     v = v.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2})/, '$1.$2.$3/$4-$5');
+            else if (v.length > 8) v = v.replace(/(\d{2})(\d{3})(\d{3})(\d{0,4})/, '$1.$2.$3/$4');
+            else if (v.length > 5) v = v.replace(/(\d{2})(\d{3})(\d{0,3})/, '$1.$2.$3');
+            else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,3})/, '$1.$2');
+            this.maxLength = 18;
+        }
+
+        this.value = v;
+    });
+
+    // OCULTAR ALERTA AO DIGITAR A SENHA
+    document.getElementById('senha').addEventListener('input', function () {
+        document.getElementById('alerta-erro').classList.remove('visivel');
+        document.getElementById('msg-senha').className = 'msg';
+        document.getElementById('msg-senha').textContent = '';
+        this.classList.remove('erro');
+    });
+
+    // VER / OCULTAR SENHA
+    function verSenha() {
+        const el  = document.getElementById('senha');
+        const btn = document.querySelector('.btn-olho');
+        if (el.type === 'password') { el.type = 'text';     btn.textContent = '🙈'; }
+        else                        { el.type = 'password'; btn.textContent = '👁'; }
+    }
+
+    // VALIDAÇÕES
+    function cpfValido(c) {
+        if (/^(\d)\1{10}$/.test(c)) return false;
+        let s = 0;
+        for (let i = 0; i < 9; i++) s += +c[i] * (10 - i);
+        let r = (s * 10) % 11; if (r === 10 || r === 11) r = 0;
+        if (r !== +c[9]) return false;
+        s = 0;
+        for (let i = 0; i < 10; i++) s += +c[i] * (11 - i);
+        r = (s * 10) % 11; if (r === 10 || r === 11) r = 0;
+        return r === +c[10];
+    }
+
+    function cnpjValido(c) {
+        if (/^(\d)\1{13}$/.test(c)) return false;
+        const calc = (n, len) => {
+            let s = 0, pos = len - 7;
+            for (let i = len; i >= 1; i--) { s += +n[len - i] * pos--; if (pos < 2) pos = 9; }
+            return s % 11 < 2 ? 0 : 11 - (s % 11);
+        };
+        return calc(c, 12) === +c[12] && calc(c, 13) === +c[13];
+    }
+
+    // LOGIN
+    function fazerLogin() {
+        const docEl  = document.getElementById('documento');
+        const senhaEl = document.getElementById('senha');
+        const docVal  = docEl.value.trim();
+        const num     = docVal.replace(/\D/g, '');
+        const senha   = senhaEl.value;
+        let valido    = true;
+
+        // Validar documento
+        if (!docVal) {
+            document.getElementById('msg-documento').className = 'msg erro';
+            document.getElementById('msg-documento').textContent = 'Informe seu CPF ou CNPJ.';
+            docEl.classList.add('erro');
+            valido = false;
+        } else if (num.length === 11 && !cpfValido(num)) {
+            document.getElementById('msg-documento').className = 'msg erro';
+            document.getElementById('msg-documento').textContent = '✗ CPF inválido.';
+            docEl.classList.add('erro');
+            valido = false;
+        } else if (num.length === 14 && !cnpjValido(num)) {
+            document.getElementById('msg-documento').className = 'msg erro';
+            document.getElementById('msg-documento').textContent = '✗ CNPJ inválido.';
+            docEl.classList.add('erro');
+            valido = false;
+        } else if (num.length !== 11 && num.length !== 14) {
+            document.getElementById('msg-documento').className = 'msg erro';
+            document.getElementById('msg-documento').textContent = 'Documento incompleto.';
+            docEl.classList.add('erro');
+            valido = false;
+        }
+
+        // Validar senha
+        if (!senha) {
+            document.getElementById('msg-senha').className = 'msg erro';
+            document.getElementById('msg-senha').textContent = 'Informe sua senha.';
+            senhaEl.classList.add('erro');
+            valido = false;
+        }
+
+        if (!valido) return;
+
+        /*
+         * AQUI você conecta ao seu backend.
+         * Simulação de login bem-sucedido.
+         */
+        document.getElementById('formBox').style.display = 'none';
+        document.getElementById('sucessoBox').classList.add('ativo');
+        const tipo = num.length === 11 ? 'CPF' : 'CNPJ';
+        document.getElementById('sucesso-msg').innerHTML =
+            'Bem-vindo(a) de volta!<br>' +
+            tipo + ': <strong>' + docVal + '</strong><br>' +
+            'Você está conectado à FreelaFree.';
+    }
+
+    // Enter no campo senha dispara login
+    document.getElementById('senha').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') fazerLogin();
+    });
+</script>
+
+</body>
+</html>

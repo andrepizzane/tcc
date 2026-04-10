@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar Projeto - FreelaFree</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="publicar.css">
+</head>
+
+<body>
+
+<header>
+    <h1>FreelaFree</h1>
+    <p>Publique seu projeto e encontre freelancers rapidamente.</p>
+</header>
+
+<nav>
+    <div class="nav-left"></div>
+    <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#beneficios">Benefícios</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="termos.html">Termos de uso</a>
+        <a href="index.html#como-funciona">Como Funciona</a>
+    </div>
+    <div class="nav-right">
+        <div id="userArea">
+            <a href="#" class="btn-login">Login</a>
+            <a href="cadastro.html" class="btn-cadastro">Cadastrar</a>
+        </div>
+    </div>
+</nav>
+
+<div class="pub-wrap">
+
+    <div class="pub-header">
+        <h2>Publicar projeto</h2>
+        <p>Preencha os detalhes e encontre o freelancer ideal.</p>
+    </div>
+
+    <div class="steps">
+        <div class="step active">
+            <div class="step-num">1</div>
+            <span>Detalhes</span>
+        </div>
+        <div class="step-div"></div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <span>Prazo e orçamento</span>
+        </div>
+        <div class="step-div"></div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <span>Revisão</span>
+        </div>
+    </div>
+
+    <div class="preview-bar" id="previewBar">
+        <div class="preview-item"><span>Categoria</span><strong id="prev-cat">—</strong></div>
+        <div class="preview-item"><span>Orçamento</span><strong id="prev-orc">—</strong></div>
+        <div class="preview-item"><span>Prazo</span><strong id="prev-prazo">—</strong></div>
+        <div class="preview-item"><span>Urgência</span><strong id="prev-urg">—</strong></div>
+    </div>
+
+    <div class="form-card">
+
+        <div class="section-label">Informações do projeto</div>
+
+        <div class="campo">
+            <label>Título do projeto</label>
+            <p class="hint">Seja claro e objetivo — bons títulos atraem mais propostas.</p>
+            <input type="text" id="titulo" placeholder="Ex: Criar logo profissional para startup de tecnologia" maxlength="80">
+            <div class="char-count" id="titulo-count">0 / 80</div>
+        </div>
+
+        <div class="campo">
+            <label>Descrição detalhada</label>
+            <p class="hint">Explique o que precisa ser feito, entregáveis esperados e referências.</p>
+            <textarea id="descricao" placeholder="Descreva o projeto com detalhes: contexto, requisitos, estilo esperado, arquivos necessários..." maxlength="1000"></textarea>
+            <div class="char-count" id="desc-count">0 / 1000</div>
+        </div>
+
+        <div class="campo">
+            <label>Categoria</label>
+            <div class="tags-wrap" id="categorias">
+                <div class="tag selected" data-val="Design">Design</div>
+                <div class="tag" data-val="Programação">Programação</div>
+                <div class="tag" data-val="Redação">Redação</div>
+                <div class="tag" data-val="Marketing">Marketing</div>
+                <div class="tag" data-val="Vídeo">Vídeo e edição</div>
+                <div class="tag" data-val="Tradução">Tradução</div>
+                <div class="tag" data-val="Consultoria">Consultoria</div>
+                <div class="tag" data-val="Outro">Outro</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Prazo e orçamento</div>
+
+        <div class="grid-2">
+            <div class="campo">
+                <label>Orçamento estimado</label>
+                <div class="orcamento-wrap">
+                    <span class="prefix">R$</span>
+                    <input type="number" id="orcamento" placeholder="0" min="0">
+                </div>
+            </div>
+            <div class="campo">
+                <label>Tipo de orçamento</label>
+                <select id="tipoOrc">
+                    <option value="fixo">Preço fixo</option>
+                    <option value="hora">Por hora</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label>Prazo de entrega</label>
+            <div class="prazo-opcoes" id="prazos">
+                <div class="prazo-btn" data-val="Até 3 dias">Até 3 dias</div>
+                <div class="prazo-btn selected" data-val="1 semana">1 semana</div>
+                <div class="prazo-btn" data-val="2 semanas">2 semanas</div>
+                <div class="prazo-btn" data-val="1 mês+">1 mês+</div>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label>Nível de urgência</label>
+            <div class="urgencia-wrap" id="urgencias">
+                <div class="urgencia-opt" data-val="Baixa">
+                    <span class="urg-icon"></span>
+                    <div class="urg-label">Baixa</div>
+                    <div class="urg-sub">Sem pressa</div>
+                </div>
+                <div class="urgencia-opt selected" data-val="Normal">
+                    <span class="urg-icon"></span>
+                    <div class="urg-label">Normal</div>
+                    <div class="urg-sub">Padrão</div>
+                </div>
+                <div class="urgencia-opt" data-val="Alta">
+                    <span class="urg-icon"></span>
+                    <div class="urg-label">Alta</div>
+                    <div class="urg-sub">Urgente</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-actions">
+        <button class="btn-cancelar" onclick="window.location.href='index.html'">Cancelar</button>
+        <button class="btn-publicar-main" id="btnPublicar">Publicar projeto</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FreelaFree
+</footer>
+
+<script>
+    let catSel = "Design", prazoSel = "1 semana", urgSel = "Normal";
+
+    function updatePreview() {
+        const orc = document.getElementById("orcamento").value;
+        const tipo = document.getElementById("tipoOrc").value;
+        const bar = document.getElementById("previewBar");
+
+        document.getElementById("prev-cat").textContent = catSel;
+        document.getElementById("prev-prazo").textContent = prazoSel;
+        document.getElementById("prev-urg").textContent = urgSel;
+
+        let orcText = "—";
+        if (orc && Number(orc) > 0) {
+            orcText = tipo === "negociavel"
+                ? "A negociar"
+                : "R$ " + Number(orc).toLocaleString("pt-BR") + (tipo === "hora" ? "/h" : "");
+        }
+        document.getElementById("prev-orc").textContent = orcText;
+
+        const titulo = document.getElementById("titulo").value.trim();
+        const desc = document.getElementById("descricao").value.trim();
+        bar.style.display = (titulo || desc || orc) ? "flex" : "none";
+    }
+
+    document.querySelectorAll("#categorias .tag").forEach(t => {
+        t.addEventListener("click", () => {
+            document.querySelectorAll("#categorias .tag").forEach(x => x.classList.remove("selected"));
+            t.classList.add("selected");
+            catSel = t.dataset.val;
+            updatePreview();
+        });
+    });
+
+    document.querySelectorAll("#prazos .prazo-btn").forEach(b => {
+        b.addEventListener("click", () => {
+            document.querySelectorAll("#prazos .prazo-btn").forEach(x => x.classList.remove("selected"));
+            b.classList.add("selected");
+            prazoSel = b.dataset.val;
+            updatePreview();
+        });
+    });
+
+    document.querySelectorAll("#urgencias .urgencia-opt").forEach(u => {
+        u.addEventListener("click", () => {
+            document.querySelectorAll("#urgencias .urgencia-opt").forEach(x => x.classList.remove("selected"));
+            u.classList.add("selected");
+            urgSel = u.dataset.val;
+            updatePreview();
+        });
+    });
+
+    document.getElementById("titulo").addEventListener("input", function() {
+        const n = this.value.length;
+        const el = document.getElementById("titulo-count");
+        el.textContent = n + " / 80";
+        el.className = "char-count" + (n > 70 ? " warn" : "") + (n >= 80 ? " err" : "");
+        updatePreview();
+    });
+
+    document.getElementById("descricao").addEventListener("input", function() {
+        const n = this.value.length;
+        const el = document.getElementById("desc-count");
+        el.textContent = n + " / 1000";
+        el.className = "char-count" + (n > 900 ? " warn" : "") + (n >= 1000 ? " err" : "");
+        updatePreview();
+    });
+
+    document.getElementById("orcamento").addEventListener("input", updatePreview);
+    document.getElementById("tipoOrc").addEventListener("change", updatePreview);
+
+    document.getElementById("btnPublicar").addEventListener("click", function() {
+        const titulo = document.getElementById("titulo").value.trim();
+        const desc = document.getElementById("descricao").value.trim();
+        if (!titulo) { document.getElementById("titulo").focus(); return; }
+        if (!desc) { document.getElementById("descricao").focus(); return; }
+        alert("Projeto publicado com sucesso!");
+        window.location.href = "index.html";
+    });
+</script>
+
+</body>
+</html>
